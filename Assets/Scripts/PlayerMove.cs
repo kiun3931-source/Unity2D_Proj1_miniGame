@@ -10,7 +10,7 @@ public class PlayerMove : MonoBehaviour
     private LayerMask groundLayer;
 
     private Rigidbody2D rigidBody;
-    private Collider2D collider;
+    private Collider2D bodycollider;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     private float move;
@@ -18,7 +18,7 @@ public class PlayerMove : MonoBehaviour
     private void Awake()
     {
         rigidBody = GetComponent<Rigidbody2D>();
-        collider = GetComponent<Collider2D>();
+        bodycollider = GetComponent<Collider2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
@@ -30,7 +30,7 @@ public class PlayerMove : MonoBehaviour
         if (Input.GetKey(KeyCode.RightArrow)) move += 1f;
 
         bool jumpPressed = Input.GetKeyDown(KeyCode.LeftAlt);
-        if (jumpPressed && collider.IsTouchingLayers(groundLayer))
+        if (jumpPressed && bodycollider.IsTouchingLayers(groundLayer))
         {
             rigidBody.linearVelocity = new Vector2(rigidBody.linearVelocity.x, jumpPower);
         }
