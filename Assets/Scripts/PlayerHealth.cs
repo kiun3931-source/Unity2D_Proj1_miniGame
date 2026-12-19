@@ -15,6 +15,7 @@ public class PlayerHealth : MonoBehaviour
     private SpriteRenderer spriteRenderer;
 
     public int Hp => hp;
+    public int MaxHp => maxHp;
     public bool IsDead => hp <= 0;
     private void Awake()
     {
