@@ -78,6 +78,7 @@ public class PlayerCombat : MonoBehaviour
     {
         isParrying = false;
         stack = Mathf.Min(stack + 1, ultimateNeedStack);
+        SoundManager.Instance.PlayParry();
         currentParryCooldown = successCooldown;
         nextParryTime = Time.time + successCooldown;
         health.SetInvincible(0.15f);
@@ -100,6 +101,7 @@ public class PlayerCombat : MonoBehaviour
         stack = 0;
         health.SetInvincible(ultimateDuration);
         animator.SetTrigger("Ultimate");
+        SoundManager.Instance.PlayUltimate();
 
         yield return new WaitForSeconds(ultimateHitDelay);
         boss.TakeDamage(ultimateDamage);

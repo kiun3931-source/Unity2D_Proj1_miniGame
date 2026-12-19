@@ -28,6 +28,7 @@ public class PlayerHealth : MonoBehaviour
 
         hp = Mathf.Max(hp - damage, 0);
         invincibleUntil = Time.time + invincibleTime;
+        SoundManager.Instance.PlayPlayerHurt();
         Debug.Log("피격! 남은 체력: " + hp);
         StartCoroutine(Blink());
 

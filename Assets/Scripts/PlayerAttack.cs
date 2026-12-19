@@ -48,6 +48,7 @@ public class PlayerAttack : MonoBehaviour
             if (target.TryGetComponent(out BossHealth boss))
             {
                 boss.TakeDamage(damage);
+                SoundManager.Instance.PlayAttackHit();
             }
         }
     }
