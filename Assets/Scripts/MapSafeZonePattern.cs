@@ -59,7 +59,7 @@ public class MapSafeZonePattern : MonoBehaviour
         while (true)
         {
             yield return new WaitUntil(() => !MapPatternLock.Busy && Time.time >= MapPatternLock.NextAllowedTime);
-            MapPatternLock.Release(gapBetweenPatterns);
+            MapPatternLock.Busy = true;
 
             // 2층 양쪽 또는 발판 밑 양쪽 중 랜덤
             Rect[] safes = Random.value < 0.5f ? secondFloorSafe : underPlatformSafe;
@@ -80,6 +80,7 @@ public class MapSafeZonePattern : MonoBehaviour
             }
 
             Hide();
+            MapPatternLock.Release(gapBetweenPatterns);
             yield return new WaitForSeconds(cooldown);
         }
     }
@@ -144,7 +145,6 @@ public class MapSafeZonePattern : MonoBehaviour
 
     private void Hide()
     {
-        MapPatternLock.Busy = false;
         foreach (SpriteRenderer sr in zoneRenderers)
             sr.gameObject.SetActive(false);
     }

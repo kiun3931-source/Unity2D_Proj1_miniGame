@@ -2218,6 +2218,7 @@ GameObject:
   - component: {fileID: 1161235880}
   - component: {fileID: 1161235881}
   - component: {fileID: 1161235882}
+  - component: {fileID: 1161235883}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Untagged
@@ -2397,6 +2398,43 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
   maxHp: 100
+--- !u!114 &1161235883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1161235876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0103f7b4f1d40a342874b5fcf6c56526, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossUltimatePattern
+  player: {fileID: 1875281951}
+  firePrefab: {fileID: -9084417218026416137, guid: 9c1f62d48aa7f8748b62e4d0aeaeb43f, type: 3}
+  firstDelay: 1
+  cooldown: 30
+  castTime: 4
+  dangerTime: 3
+  tickInterval: 1
+  gapBetweenPatterns: 2
+  mapArea:
+    serializedVersion: 2
+    x: -4.62
+    y: -2.45
+    width: 9.24
+    height: 5.05
+  safeWidth: 0.5
+  fireCount: 1
+  fireInterval: 1.5
+  fireSpawnY: 3.2
+  fireMargin: 0.3
+  warningColor: {r: 1, g: 1, b: 0, a: 0.25}
+  dangerColor: {r: 1, g: 0, b: 0, a: 0.3}
+  markColor: {r: 1, g: 0.85, b: 0, a: 1}
+  markOffset: {x: 0, y: 1.8, z: 0}
+  zoneSortingOrder: -2
+  markSortingOrder: 10
 --- !u!1 &1202425055
 GameObject:
   m_ObjectHideFlags: 0

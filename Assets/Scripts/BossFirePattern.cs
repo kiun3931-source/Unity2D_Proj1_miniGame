@@ -23,6 +23,7 @@ public class BossFirePattern : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(cooldown - castTime);
+            yield return new WaitUntil(() => !MapPatternLock.UltimateActive);
 
             float side = player.position.x < transform.position.x ? -1f : 1f;
             float fireY = player.position.y;
