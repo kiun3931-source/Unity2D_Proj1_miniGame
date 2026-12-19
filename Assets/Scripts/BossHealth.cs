@@ -28,5 +28,6 @@ public class BossHealth : MonoBehaviour
         Debug.Log("½Â¸®");
         PatternStopper.StopAll();
         GetComponent<Animator>().SetTrigger("Die");
+        if (EndScreen.Instance != null) EndScreen.Instance.Show(true);
     }
 }

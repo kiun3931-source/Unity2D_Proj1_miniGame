@@ -50,6 +50,7 @@ public class PlayerHealth : MonoBehaviour
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         PatternStopper.StopAll();
         GetComponent<Animator>().SetTrigger("Die");
+        if (EndScreen.Instance != null) EndScreen.Instance.Show(false);
     }
     private IEnumerator Blink()
     {
