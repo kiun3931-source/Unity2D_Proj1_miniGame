@@ -2382,7 +2382,7 @@ MonoBehaviour:
   firePrefab: {fileID: -9084417218026416137, guid: 9c1f62d48aa7f8748b62e4d0aeaeb43f, type: 3}
   player: {fileID: 1875281948}
   cooldown: 6
-  castTime: 0.5
+  castTime: 0.7
   spawnOffsetX: 0.6
 --- !u!114 &1161235882
 MonoBehaviour:
@@ -2634,6 +2634,7 @@ MonoBehaviour:
   cooldown: 12
   warningTime: 3
   dangerTime: 0.7
+  gapBetweenPatterns: 2
   mapArea:
     serializedVersion: 2
     x: -4.62
@@ -4045,6 +4046,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2065971344
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2065971346}
+  - component: {fileID: 2065971345}
+  m_Layer: 0
+  m_Name: ColumnPattern
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2065971345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2065971344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bebb8b73c3686874e957d3d53d11efef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapColumnPattern
+  player: {fileID: 1875281951}
+  firstDelay: 12
+  cooldown: 15
+  warningTime: 3
+  dangerTime: 0.7
+  gapBetweenPatterns: 2
+  mapArea:
+    serializedVersion: 2
+    x: -4.62
+    y: -2.45
+    width: 9.24
+    height: 5.05
+  columnCount: 6
+  dangerColumnCount: 3
+  warningColor: {r: 1, g: 1, b: 0, a: 0.25}
+  dangerColor: {r: 1, g: 0, b: 0, a: 0.3}
+  sortingOrder: -2
+--- !u!4 &2065971346
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2065971344}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.63445, y: 0.8518, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -4063,3 +4125,4 @@ SceneRoots:
   - {fileID: 491881541}
   - {fileID: 2008911497}
   - {fileID: 1888582954}
+  - {fileID: 2065971346}

@@ -12,6 +12,7 @@ public class MapSafeZonePattern : MonoBehaviour
     [SerializeField] private float cooldown = 12f;
     [SerializeField] private float warningTime = 3f;
     [SerializeField] private float dangerTime = 0.7f;
+    [SerializeField] private float gapBetweenPatterns = 2f;
 
     [Header("영역 (X, Y, 가로, 세로)")]
     [SerializeField] private Rect mapArea = new Rect(-4.62f, -2.45f, 9.24f, 5.05f);
@@ -57,6 +58,9 @@ public class MapSafeZonePattern : MonoBehaviour
 
         while (true)
         {
+            yield return new WaitUntil(() => !MapPatternLock.Busy && Time.time >= MapPatternLock.NextAllowedTime);
+            MapPatternLock.Release(gapBetweenPatterns);
+
             // 2층 양쪽 또는 발판 밑 양쪽 중 랜덤
             Rect[] safes = Random.value < 0.5f ? secondFloorSafe : underPlatformSafe;
             List<Rect> dangers = GetDangerRects(safes);
@@ -140,6 +144,7 @@ public class MapSafeZonePattern : MonoBehaviour
 
     private void Hide()
     {
+        MapPatternLock.Busy = false;
         foreach (SpriteRenderer sr in zoneRenderers)
             sr.gameObject.SetActive(false);
     }
@@ -169,5 +174,9 @@ public class MapSafeZonePattern : MonoBehaviour
     private void DrawRect(Rect r)
     {
         Gizmos.DrawWireCube(r.center, new Vector3(r.width, r.height, 0f));
+    }
+    private void OnDisable()
+    {
+        MapPatternLock.Busy = false;
     }
 }
