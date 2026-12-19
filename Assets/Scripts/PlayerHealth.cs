@@ -25,7 +25,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (IsDead || Time.time < invincibleUntil) return;
 
-        hp = Mathf.Max(hp, damage, 0);
+        hp = Mathf.Max(hp - damage, 0);
         invincibleUntil = Time.time + invincibleTime;
         Debug.Log("피격! 남은 체력: " + hp);
         StartCoroutine(Blink());

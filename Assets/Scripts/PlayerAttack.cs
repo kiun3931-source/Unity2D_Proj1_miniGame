@@ -16,6 +16,8 @@ public class PlayerAttack : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     private float nextAttackTime;
+    public float CooldownRemaining => Mathf.Max(0f, nextAttackTime - Time.time);
+    public float CooldownTotal => attackCooldown;
 
     private void Awake()
     {
