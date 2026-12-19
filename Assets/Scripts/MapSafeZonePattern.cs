@@ -179,4 +179,10 @@ public class MapSafeZonePattern : MonoBehaviour
     {
         MapPatternLock.Busy = false;
     }
+    public void StopPattern()
+    {
+        StopAllCoroutines();
+        Hide();
+        MapPatternLock.Busy = false;
+    }
 }

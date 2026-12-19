@@ -43,8 +43,13 @@ public class PlayerHealth : MonoBehaviour
     private void Die()
     {
         Debug.Log("ÆÐ¹è");
+        StopAllCoroutines();   // ±ôºýÀÓ Áß´Ü
+        SetAlpha(1f);
         GetComponent<PlayerMove>().enabled = false;
         GetComponent<PlayerCombat>().enabled = false;
+        GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        PatternStopper.StopAll();
+        GetComponent<Animator>().SetTrigger("Die");
     }
     private IEnumerator Blink()
     {

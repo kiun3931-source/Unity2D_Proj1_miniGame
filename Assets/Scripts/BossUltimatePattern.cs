@@ -184,4 +184,12 @@ public class BossUltimatePattern : MonoBehaviour
         Gizmos.DrawWireCube(new Vector3(mapArea.xMax - safeWidth / 2f, mapArea.center.y, 0f),
             new Vector3(safeWidth, mapArea.height, 0f));
     }
+    public void StopPattern()
+    {
+        StopAllCoroutines();
+        zone.gameObject.SetActive(false);
+        mark.SetActive(false);
+        MapPatternLock.Busy = false;
+        MapPatternLock.UltimateActive = false;
+    }
 }

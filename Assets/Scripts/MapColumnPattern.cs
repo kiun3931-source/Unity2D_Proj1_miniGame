@@ -162,4 +162,10 @@ public class MapColumnPattern : MonoBehaviour
             Gizmos.DrawLine(new Vector3(x, mapArea.yMin, 0f), new Vector3(x, mapArea.yMax, 0f));
         }
     }
+    public void StopPattern()
+    {
+        StopAllCoroutines();
+        Hide();
+        MapPatternLock.Busy = false;
+    }
 }

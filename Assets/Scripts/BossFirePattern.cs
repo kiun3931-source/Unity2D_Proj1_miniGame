@@ -39,4 +39,8 @@ public class BossFirePattern : MonoBehaviour
             fire.Launch(new Vector2(side, 0f));
         }
     }
+    public void StopPattern()
+    {
+        StopAllCoroutines();
+    }
 }
